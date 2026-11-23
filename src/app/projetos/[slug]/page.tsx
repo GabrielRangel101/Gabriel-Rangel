@@ -24,6 +24,7 @@ import {
   UserIcon,
   WrenchIcon,
 } from "@/components/ui/icons";
+import { AutomationCase } from "@/components/projects/AutomationCase";
 import { Tabs } from "@/components/ui/Tabs";
 import { TypeTag } from "@/components/ui/Tag";
 import { cases } from "@/content/cases";
@@ -339,6 +340,14 @@ export default async function CasePage({ params }: Props) {
           Voltar para Projetos
         </Link>
 
+        {study.automation ? (
+          <AutomationCase
+            project={project}
+            content={study.automation}
+            tags={study.stack}
+          />
+        ) : (
+          <>
         <header className="mt-4">
           <TypeTag type={project.type} />
           <h1 className="mt-4 max-w-[20ch] text-balance text-[clamp(36px,5.6vw,72px)] font-light leading-[1] tracking-[-0.035em]">
@@ -385,6 +394,8 @@ export default async function CasePage({ params }: Props) {
             ]}
           />
         </div>
+          </>
+        )}
 
         <nav
           aria-label="Outros projetos"

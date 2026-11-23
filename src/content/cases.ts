@@ -1,5 +1,8 @@
 // Conteúdo dos cases em formato problema → decisão → resultado, mais a camada técnica.
 // Só entra o que Gabriel afirmou e consegue sustentar; nada de número inventado.
+import type { AutomationCase } from "./n8n-apis";
+import { n8nApis } from "./n8n-apis";
+
 export type TechnicalSection = {
   title: string;
   paragraphs?: string[];
@@ -42,6 +45,8 @@ export type CaseStudy = {
   repoUrl?: string;
   // Depoimento opcional (só com autorização de quem falou).
   testimonial?: { quote: string; author: string };
+  // Páginas com estrutura própria (ex.: automação com cenário, vídeo e limites) trazem o conteúdo aqui.
+  automation?: AutomationCase;
   technical: TechnicalSection[];
 };
 
@@ -1231,6 +1236,35 @@ CALCULATE(
         ],
       },
     ],
+  },
+  "n8n-consumindo-apis": {
+    description: [
+      "Workflow no n8n que consome APIs com paginação, faz retry com backoff no 429, recebe eventos por um webhook autenticado e sem duplicidade, e registra falhas em um workflow de erro global.",
+    ],
+    status: "Código no GitHub",
+    dataKind: "Cenário ilustrativo, com APIs públicas de teste",
+    resultLabel: "O que foi entregue",
+    impactNote:
+      "Cenário ilustrativo: a empresa e os números são fictícios, e as metas não são medição.",
+    role: "Projeto autoral de automação com n8n",
+    highlights: [
+      "Paginação por número de página (100 itens) e por link da próxima página (60 itens)",
+      "Retry com backoff e variação aleatória no 429, respeitando Retry-After, até 4 tentativas",
+      "Webhook com header secreto, validação do corpo e deduplicação por evento e id",
+      "Falha de uma API vira linha do relatório e o resto do fluxo segue",
+      "Workflow de erro global registra workflow, nó e mensagem em tabela",
+    ],
+    problem:
+      "Integrações simples quebram na primeira falha real: a API devolve 429, a paginação perde a última página, o mesmo evento chega duas vezes, ou um erro passa despercebido porque ninguém olha o log.",
+    decision:
+      "Um workflow que trata cada um desses casos de forma explícita, com um segundo workflow para registrar as falhas.",
+    result: [
+      "Webhook testado com 9 cenários, falha de URL forçada e erro real em produção.",
+    ],
+    stack: ["n8n", "APIs", "Webhook", "Data Tables", "JavaScript"],
+    repoUrl: n8nApis.repoUrl,
+    automation: n8nApis,
+    technical: [],
   },
 };
 

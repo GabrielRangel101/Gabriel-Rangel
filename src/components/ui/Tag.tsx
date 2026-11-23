@@ -7,6 +7,7 @@ import {
   PieChartIcon,
   SparkIcon,
   WorkflowIcon,
+  ZapIcon,
 } from "./icons";
 
 // Tipos de case se distinguem por rótulo e ícone, nunca por cor.
@@ -15,6 +16,7 @@ export const caseTypes = {
   looker: { label: "Looker", Icon: PieChartIcon },
   "web-ia": { label: "Dashboard web", Icon: SparkIcon },
   agente: { label: "Agentes e MCP", Icon: WorkflowIcon },
+  automacao: { label: "Automações", Icon: ZapIcon },
   sistema: { label: "Sistema", Icon: LayersIcon },
   dados: { label: "Engenharia de dados", Icon: DatabaseIcon },
   experimento: { label: "Estatística aplicada", Icon: ActivityIcon },

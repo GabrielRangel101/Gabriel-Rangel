@@ -125,6 +125,11 @@ export const WorkflowIcon = (p: IconProps) => (
     <path d="M9 7h3a3 3 0 0 1 3 3v4" />
   </Icon>
 );
+export const ZapIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z" />
+  </Icon>
+);
 export const LayersIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M12 3l9 5-9 5-9-5 9-5z" />
