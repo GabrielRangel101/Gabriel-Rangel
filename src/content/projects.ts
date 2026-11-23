@@ -13,6 +13,7 @@ import auroraImage from "@/assets/cases/mercado-aurora.png";
 import fluxoImage from "@/assets/cases/fluxo-media-compass.png";
 import gazetaImage from "@/assets/cases/gazeta-meridiano.png";
 import radarImage from "@/assets/cases/radar-agenda.png";
+import n8nImage from "@/assets/cases/n8n-consumindo-apis.png";
 import type { CaseType } from "@/components/ui/Tag";
 import { hasCase } from "./cases";
 
@@ -177,6 +178,16 @@ export const projects: Project[] = [
       "Receita fechada separada da carteira aberta",
     synthetic: true,
     image: lookerPedidosImage,
+  },
+  {
+    slug: "n8n-consumindo-apis",
+    title: "Consumindo APIs com n8n: paginação, retry e webhook seguro",
+    type: "automacao",
+    summary:
+      "Uma loja perdia e duplicava pedidos porque site, ERP e transportadora conversavam por planilha. Montei o fluxo que busca tudo até o fim, tenta de novo quando o outro lado está ocupado, recebe pedidos sem duplicar e registra cada falha.",
+    headline: "Webhook sem duplicidade e retry com backoff no 429",
+    synthetic: true,
+    image: n8nImage,
   },
 ];
 
