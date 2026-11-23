@@ -93,6 +93,31 @@ export function AutomationCase({
         </div>
       </header>
 
+      <section aria-labelledby="simples" className="mt-12 md:mt-16">
+        <h2 id="simples" className="text-eyebrow text-ink-subtle">
+          Em linguagem simples
+        </h2>
+        <p className="text-body-lg mt-3 max-w-3xl text-ink">
+          {content.plain.text}
+        </p>
+        <div className="mt-6 max-w-3xl">
+          <Accordion>
+            <AccordionItem
+              title="Ver a explicação ilustrada"
+              subtitle={content.plain.title}
+            >
+              <Image
+                src={plain}
+                alt={content.plain.imageAlt}
+                sizes="(min-width: 1280px) 1180px, 100vw"
+                placeholder="blur"
+                className="h-auto w-full rounded-xl border border-line-soft"
+              />
+            </AccordionItem>
+          </Accordion>
+        </div>
+      </section>
+
       <Block id="cenario" title="O cenário">
         <p className="text-caption inline-flex items-center gap-2 rounded-full border border-line-soft bg-surface-1/60 px-3 py-1 text-ink-subtle">
           <AlertIcon width={14} height={14} />
@@ -233,26 +258,6 @@ export function AutomationCase({
           ))}
         </ul>
       </Block>
-
-      <section aria-label="Para quem não é da área" className="mt-14 md:mt-20">
-        <Accordion>
-          <AccordionItem
-            title="Para quem não é da área"
-            subtitle={content.plain.title}
-          >
-            <div className="flex flex-col gap-5">
-              <p className="max-w-3xl">{content.plain.text}</p>
-              <Image
-                src={plain}
-                alt={content.plain.imageAlt}
-                sizes="(min-width: 1280px) 1180px, 100vw"
-                placeholder="blur"
-                className="h-auto w-full rounded-xl border border-line-soft"
-              />
-            </div>
-          </AccordionItem>
-        </Accordion>
-      </section>
 
       <Block id="stack" title="Stack">
         <ul className="flex flex-wrap gap-2">
